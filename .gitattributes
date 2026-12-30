@@ -1,0 +1,2 @@
+weight.parts/*.bin -text -diff -merge -filter
+*.mnn -text -diff -merge -filter

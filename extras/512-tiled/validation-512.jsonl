@@ -1,0 +1,3 @@
+{"stage": "clip", "elapsed_s": 0.664, "peak_rss_MiB": 647.13, "resolution": 512}
+{"stage": "unet", "elapsed_s": 41.777, "peak_rss_MiB": 613.54, "resolution": 512}
+{"stage": "vae-tile32", "resolution": 512, "elapsed_s": 37.258, "peak_rss_MiB": 425.59}

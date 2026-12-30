@@ -1,0 +1,11 @@
+Base: SG_161222, Realistic Vision V5.1 noVAE
+https://huggingface.co/SG161222/Realistic_Vision_V5.1_noVAE/tree/1e9f017a7b1eaefb63a1900ea6c5953d2739fd21
+LCM-LoRA: Latent Consistency Models project
+https://huggingface.co/latent-consistency/lcm-lora-sdv1-5/tree/cf2fced511dbe7e26c8d1d397e728fbab875db4b
+Reference bundle ABI, CLIP/VAE/tokenizer: TokForge / darkmaniac7
+https://huggingface.co/darkmaniac7/TokForge-SD15-LCM-Photoreal-b1/tree/a41ac5137c67645998ea5b3b03cbd27e8d1f8aee
+Model weights carry the upstream CreativeML Open RAIL-M license and source restrictions.
+SG_161222 requires attribution, no sale of the model/merges, same permissions for derivatives.
+See LICENSE.txt and upstream model cards.
+
+LCM-LoRA is licensed under CreativeML Open RAIL++-M as declared in its pinned model card. See LICENSE-LCM-OpenRAIL-PlusPlus.md. All inherited use-based restrictions apply to the derivative weights and distribution.

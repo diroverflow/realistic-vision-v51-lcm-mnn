@@ -1,0 +1,18 @@
+MNN/PyMNN 3.6.3 CPU runtime: set the runtime manager options before loading Module:
+    manager = MNN.nn.create_runtime_manager(({"backend":"CPU", "numThread":2, "memory":2, "precision":2},))
+    manager.set_hint(3,0)  # WINOGRAD_MEMORY_LEVEL=0
+    # pass runtime_manager=manager, memory_mode=MNN.expr.MemoryMode.Low,
+    # precision_mode=MNN.expr.PrecisionMode.Low to nn.load_module_from_file
+在 PyMNN 3.6.3 里 memory 要用整数 2（Memory_Low）；字符串 "low" 在 runtime manager 的 memory 配置中会被忽略。用字符串时实测本模型 256×256 UNet 峰值 >3.5 GiB。
+保留分进程加载；小内存 Muse 先测 256，确认可用内存后再运行。512 未分块不要在 0.55 GiB
+可用的虚拟机硬跑。数值和测试图来自局域网转换机的 CPU，不是 Muse 虚拟机验收。
+
+256 的可选分块测试：运行包内 rebuild/smoke.py 时 RV_TILE=24 表示 24×24 latent，
+限定为 8 的倍数。相邻块重叠至少 8 个 latent，位置按 8 对齐。每个 diffusion 步先合并
+各块预测，再推进一次 LCM 调度；不是各自生成、再把图片拼起来。小分辨率分块会改变
+跨图注意力，构图、接缝或多主体可能变差；压缩包中含分块及整图示例供比较。
+
+转换机实测：256 整图 UNet 784.98 MiB（823.1 MB）；256 分块 CLIP 606.00 MiB、
+UNet 613.78 MiB（643.6 MB）、全 VAE 407.11 MiB。512 整图 UNet 4715.04 MiB、
+全 VAE 896.76 MiB。内存为各阶段进程 RSS 峰值，不包含操作系统及其他进程；
+并非 Muse VM 的峰值保证。分块的 512 未在本次验收中验证。

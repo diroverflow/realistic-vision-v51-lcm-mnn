@@ -1,0 +1,26 @@
+Linux x86_64
+7.0.0-48-generic
+model name	: AMD Ryzen 7 5800H with Radeon Graphics
+out/unet.mnn 1660888 bytes
+out/unet.mnn.weight 478772508 bytes
+conv quant tags (type,aMaxOrBits,aMin,readType) counts: Counter({(1, 4, -8, 25600): 86, (1, 4, -8, 6400): 59, (1, 4, -8, 1600): 48, (1, 4, -8, 51200): 15, (1, 4, -8, 12800): 14, (1, 4, -8, 15360): 12, (1, 4, -8, 3840): 10, (1, 4, -8, 7680): 10, (1, 4, -8, 3200): 6, (1, 4, -8, 204800): 6, (1, 4, -8, 102400): 6, (1, 4, -8, 38400): 2, (1, 4, -8, 19200): 2, (1, 4, -8, 9600): 2, (1, 4, -8, 4800): 2, (1, 4, -8, 320): 1, (1, 4, -8, 20): 1})
+check (1, 4, 32, 32) cos 0.9989348649978638 relative_L2 0.046977796
+{"stage": "check", "elapsed_s": 3.782, "peak_rss_MiB": 784.92, "resolution": 256}
+{"stage": "clip", "elapsed_s": 0.997, "peak_rss_MiB": 605.73, "resolution": 256}
+{"stage": "unet", "elapsed_s": 7.155, "peak_rss_MiB": 784.98, "resolution": 256}
+{"stage": "vae", "elapsed_s": 4.464, "peak_rss_MiB": 407.16, "resolution": 256}
+{"stage": "unet", "elapsed_s": 33.192, "peak_rss_MiB": 4715.04, "resolution": 512}
+{"stage": "vae", "elapsed_s": 20.583, "peak_rss_MiB": 896.76, "resolution": 512}
+256 tile24/8 overlap, stage results:
+{"stage": "clip", "elapsed_s": 1.224, "peak_rss_MiB": 606.0, "resolution": 256}
+{"stage": "unet", "elapsed_s": 15.615, "peak_rss_MiB": 613.78, "resolution": 256}
+{"stage": "vae", "elapsed_s": 5.88, "peak_rss_MiB": 407.11, "resolution": 256}
+UNet input/output names and dims:
+outputs declared: ['out_sample']
+input sample [1, 4, -1, -1] 1
+input timestep [1] 3
+input encoder_hidden_states [1, 77, 768] 1
+outputs by reachability: ['out_sample']
+Conversion arguments:
+date -u; nice -n 8 /usr/bin/time -v venv/bin/mnnconvert -f ONNX --modelFile toolkit/fused.onnx --MNNModel out/unet.mnn --weightQuantBits 4 --weightQuantBlock 64 --weightQuantAsymmetric --saveExternalData >convert.log 2>&1
+The memory figures are peak RSS for SEPARATE Python processes, not Muse VM measurements.

@@ -1,0 +1,4 @@
+/unet.mnn.weight
+/.unet.mnn.weight.*.tmp
+/__pycache__/
+.DS_Store

@@ -4,7 +4,7 @@
 
 ## 1. Clone 并恢复完整模型
 
-本仓库为私人仓库。请先在 Muse 环境通过 GitHub 正常登录有权限的账号（如 `gh auth login` / 配置 Git credential helper；如已连接 GitHub，使用现有权限）。不要在聊天、命令参数或 Git URL 里粘贴 token。
+本仓库公开，可直接匿名 clone，无需 GitHub 登录或令牌。不要在聊天、命令参数或 Git URL 中粘贴 token。
 
 ```sh
 git clone --depth 1 https://github.com/diroverflow/realistic-vision-v51-lcm-mnn.git
